@@ -1,4 +1,3 @@
-// fixed_snake.cpp
 #include <iostream>
 #include <windows.h>
 #include <conio.h>
@@ -274,7 +273,7 @@ public:
     // multiplayer collision logic
     void checkCollisionsMulti() {
         // wrap around instead of instant death (keeps game playable)
-        if (x == width) x = 1;
+        /*if (x == width) x = 1;
         if (x == 0) x = width - 1;
         if (y == 0) y = height - 1;
         if (y == height) y = 1;
@@ -282,7 +281,11 @@ public:
         if (x2 == width) x2 = 1;
         if (x2 == 0) x2 = width - 1;
         if (y2 == 0) y2 = height - 1;
-        if (y2 == height) y2 = 1;
+        if (y2 == height) y2 = 1;*/
+
+		// walls ends game (original behaviour)
+		if (x == 0 || x == width || y == 0 || y == height) gameover = 1;
+		if (x2 == 0 || x2 == width || y2 == 0 || y2 == height) gameover2 = 1;
 
         // check self collisions P1
         node* p = head->next;
